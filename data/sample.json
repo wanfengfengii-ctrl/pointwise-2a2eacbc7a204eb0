@@ -1,0 +1,10 @@
+{
+  "manuscript": "river",
+  "roles": ["lead", "echo", "chorus"],
+  "lines": [
+    {"text": "桥边风轻。", "section": "opening", "role": "lead", "read_beats": 2},
+    {"text": "听见水声。", "section": "opening", "role": "echo", "read_beats": 3},
+    {"text": "一同接读。", "section": "return", "role": "lead", "read_beats": 1}
+  ],
+  "scenes": ["morning"]
+}

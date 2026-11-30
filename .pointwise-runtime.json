@@ -1,0 +1,16 @@
+{
+  "version": 1,
+  "kind": "api",
+  "setup": [],
+  "verify": ["python3", "-B", "check_project.py"],
+  "demo": ["python3", "-B", "-m", "tests.test_http", "--demo"],
+  "start": [
+    "sh",
+    "-c",
+    "if [ \"$1\" = 127.0.0.1 ]; then exec python3 -B -m app.rehearsal.http --db rehearsal.sqlite3 --port \"$2\" --sample; fi\nexit 2",
+    "rehearsal",
+    "${POINTWISE_HOST}",
+    "${POINTWISE_PORT}"
+  ],
+  "readiness_path": "/manuscripts/river/releases/current"
+}
