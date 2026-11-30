@@ -18,3 +18,11 @@
 | V7.linked_coverage | 同角色不同轮的单分别核对，另一角色实领单进入待办，未领角色无待办。 |
 | V7.request_replay 与 V7.sample_keeps_records | 核对闭场重送、异参和未知场次。再次初始化保留原单、原执和场册。 |
 | V8.closed_after_restart | 重开仍拒绝新发单，等参重送以及原号复领保持。 |
+| T1.timed_open_query_commits | 开办试排轮固定稿次、接入拍与可调区间，查轮公布补偿口径、全稿计划拍表与固定起拍出处；角色首单固定起拍，重开后查轮与复领保持。 |
+| T2.timed_pause_replace_reclaim | 同一句位新试排回批替换采用值，旧原执凭同号同参复领，异参 409；新领单继续兑现已交起拍与接入拍。 |
+| T3.timed_unsolvable_keeps_table | 空拍范围内无法同时兑现约束时返回 409，拍表、原执与原单保持。 |
+| T4.timed_second_fixture | A、E、X、Z 稿序下凭热身单改 X 停顿为 3，E 后空拍补偿为 1，E 与 Z 起拍守 1 和 7，原 E 单保留签发时的 2 拍计划空拍。 |
+| T5.timed_opening_validation | 场已闭、该轮已开试排或已有实领单返回 409；未知场次或稿次 404；接入句与可调区间非法返回 400。 |
+| T6.timed_pause_source_validation | 串场、稿次不符、来源轮次不符、申请修改可调位返回 409；未知原单 404；句位越界与非法停顿 400；试排请求号与普通回批互不影响。 |
+| T7.timed_version_pinned | 开办后发布新稿不改变试排轮稿次，试排领单仍用固定稿次，新稿次原单申请回批 409。 |
+| T8.timed_closeout_ordinary | 普通回批不进入试排拍表，普通轮与场册照常；闭场后试排只可查询与复领，开办、试排回批与试排发单 409。 |

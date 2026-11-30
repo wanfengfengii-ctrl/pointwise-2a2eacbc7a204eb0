@@ -40,6 +40,11 @@ python3 -B -m tests.test_http --demo
 | `GET /feedback/{feedback_no}` | 受理号 | 原批注、出处和首执 |
 | `POST /closeouts` | `scene`、`request_id` | 唯一冻结场册与 `archive_no` |
 | `GET /closeouts/{archive_no}` | 场册号 | 同一覆盖明细、成功首执、待办和首个闭场请求号 |
+| `POST /timed-rounds` | `scene`、`round`、`version`、`anchors`、`elastic` | 开办弹性试排轮并返回查轮结果 |
+| `GET /timed-rounds/{scene}/{round}` | 场次与轮次 | 试排轮补偿口径、全稿计划拍表、有效原执与固定起拍出处 |
+| `POST /timed-rounds/{scene}/{round}/pauses` | `sheet_no`、`position`、`request_id`、`pause_beats` | 试排回批原执 |
+
+弹性试排的开办、补偿口径、试排回批与领单约定见 `TIMED_ROUNDS.md`。
 
 ### 编排动作
 

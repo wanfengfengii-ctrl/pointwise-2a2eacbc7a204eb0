@@ -22,6 +22,9 @@ from app.rehearsal.retrieval import get_original_feedback, get_original_sheet, g
 from app.rehearsal.rounds import ensure_round_schema, register_scene
 from app.rehearsal.sheets import ensure_sheet_schema
 from app.storage import ContractError, encode, identifier, ordinal, require_fields, transaction
+from app.timedrounds.pauses import submit_timed_pause
+from app.timedrounds.rounds import get_timed_round, open_timed_round
+from app.timedrounds.store import ensure_timed_schema
 from app.timing.schedule import get_role_schedule
 
 
@@ -30,6 +33,7 @@ _SAMPLE = Path(__file__).resolve().parents[2] / 'data' / 'sample.json'
 _SCHEMA = (
     ensure_release_schema, ensure_draft_schema, ensure_lineage_schema, ensure_round_schema,
     ensure_sheet_schema, ensure_receipt_schema, ensure_archive_schema, ensure_close_request_schema,
+    ensure_timed_schema,
 )
 
 
@@ -111,6 +115,17 @@ def _dispatch(db, method, parts, query, body):
             return close_scene(db, body['scene'], body['request_id'])
         case 'GET', ['closeouts', number]:
             return read_archive(db, _decimal(number, 'archive_no'))
+        case 'POST', ['timed-rounds']:
+            require_fields(body, ('scene', 'round', 'version', 'anchors', 'elastic'))
+            return open_timed_round(db, body['scene'], body['round'], body['version'], body['anchors'], body['elastic'])
+        case 'GET', ['timed-rounds', scene, number]:
+            return get_timed_round(db, scene, _decimal(number, 'round'))
+        case 'POST', ['timed-rounds', scene, number, 'pauses']:
+            require_fields(body, ('sheet_no', 'position', 'request_id', 'pause_beats'))
+            return submit_timed_pause(
+                db, scene, _decimal(number, 'round'), body['sheet_no'], body['position'],
+                body['request_id'], body['pause_beats'],
+            )
         case _:
             raise ContractError(404, 'route_not_found', '找不到该服务入口。')
 
